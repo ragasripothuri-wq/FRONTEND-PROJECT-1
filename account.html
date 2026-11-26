@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf5">
+  <title>Foodzy account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="restaurants-data.js" defer></script>
+  <script src="account.js" defer></script>
+</head>
+<body>
+  <header class="site-header account-site-header">
+    <a class="brand" href="index.html" aria-label="Foodzy home"><span class="brand-mark">f</span> FOODZY<span class="brand-period">.</span></a>
+    <nav class="account-header-actions" aria-label="Account navigation">
+      <a class="back-link" href="index.html#restaurants">Browse restaurants</a>
+      <a class="cart-button" href="index.html?cart=open"><span class="cart-icon">♧</span><span class="cart-label">Your cart</span></a>
+      <button class="account-button" id="logout-button" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="account-page page-width">
+    <header class="account-welcome">
+      <p class="section-kicker" id="account-role">YOUR FOODZY ACCOUNT</p>
+      <h1 id="account-heading">Welcome to Foodzy<span>.</span></h1>
+      <p id="account-email"></p>
+      <p class="demo-warning account-demo-warning">Demo modules only. Data is saved in this browser and is not protected by a server.</p>
+    </header>
+
+    <section class="account-panel customer-shortcuts" id="customer-shortcuts" hidden>
+      <div>
+        <p class="section-kicker">READY WHEN YOU ARE</p>
+        <h2>Find something delicious<span>.</span></h2>
+      </div>
+      <div class="account-shortcut-actions">
+        <a class="checkout-button" href="index.html#restaurants">Browse restaurants <span>→</span></a>
+        <a class="account-secondary-button" href="index.html?cart=open">Open your cart</a>
+      </div>
+    </section>
+
+    <section class="account-panel" id="customer-panel" hidden>
+      <div class="account-section-heading">
+        <div><p class="section-kicker">YOUR ORDERS</p><h2>Order status<span>.</span></h2></div>
+        <span class="account-section-note">Updates appear here when the restaurant or delivery partner changes an order.</span>
+      </div>
+      <div class="account-order-list" id="customer-orders"></div>
+    </section>
+
+    <div id="admin-panel" hidden>
+      <section class="account-panel">
+        <div class="account-section-heading">
+          <div><p class="section-kicker">RESTAURANT OPERATIONS</p><h2>Orders received<span>.</span></h2></div>
+          <span class="account-section-note">Update order progress for customers and delivery partners.</span>
+        </div>
+        <div class="account-order-list" id="admin-orders"></div>
+      </section>
+
+      <section class="account-panel menu-manager-panel">
+        <div class="account-section-heading">
+          <div><p class="section-kicker">MENU MANAGEMENT</p><h2>Add or remove items<span>.</span></h2></div>
+          <span class="account-section-note">Menu changes are saved in this browser.</span>
+        </div>
+        <label class="account-field menu-restaurant-field" for="menu-restaurant">Restaurant</label>
+        <select class="account-input" id="menu-restaurant"></select>
+        <form class="add-menu-form" id="add-menu-form">
+          <label class="account-field" for="menu-item-name">New menu item</label>
+          <input class="account-input" id="menu-item-name" name="dish" type="text" maxlength="80" placeholder="Dish name" required>
+          <label class="account-field" for="menu-item-price">Price (₹)</label>
+          <input class="account-input" id="menu-item-price" name="price" type="number" min="1" step="1" placeholder="Price" required>
+          <button class="checkout-button" type="submit">Add menu item <span>＋</span></button>
+        </form>
+        <p class="account-feedback" id="menu-feedback" role="status" hidden></p>
+        <div class="managed-menu-list" id="managed-menu-list"></div>
+      </section>
+    </div>
+
+    <section class="account-panel" id="delivery-panel" hidden>
+      <div class="account-section-heading">
+        <div><p class="section-kicker">DELIVERY DESK</p><h2>Orders to deliver<span>.</span></h2></div>
+        <span class="account-section-note">Move ready orders to delivery, then mark them delivered.</span>
+      </div>
+      <div class="account-order-list" id="delivery-orders"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">f</span> FOODZY<span class="brand-period">.</span></a>
+    <p>Good food. Good mood. Good neighbors.</p><span class="footer-currency">Made with love in Andhra Pradesh <span>♥</span></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf5">
+  <title>Restaurant menu — Foodzy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="restaurants-data.js" defer></script>
+  <script src="restaurant-page.js" defer></script>
+</head>
+<body>
+  <header class="site-header menu-page-header">
+    <a class="brand" href="index.html" aria-label="Foodzy home"><span class="brand-mark">f</span> FOODZY<span class="brand-period">.</span></a>
+    <a class="back-link" href="index.html#restaurants">← All restaurants</a>
+    <a class="cart-button menu-cart-link" href="index.html?cart=open"><span class="cart-icon">♧</span><span class="cart-label">Your cart</span><span class="cart-count" id="menu-cart-count">0</span></a>
+  </header>
+  <main class="restaurant-page page-width">
+    <a class="back-link mobile-back-link" href="index.html#restaurants">← All restaurants</a>
+    <div class="restaurant-page-heading">
+      <p class="section-kicker">GOOD FOOD, RIGHT AROUND YOU</p>
+      <h1 id="restaurant-name">Restaurant menu</h1>
+      <p id="restaurant-cuisine"></p>
+    </div>
+    <section class="restaurant-page-menu" aria-label="Restaurant menu">
+      <div class="restaurant-page-menu-heading"><h2>Menu<span>.</span></h2><p>Made fresh and ready for your table.</p></div>
+      <div class="restaurant-menu-grid" id="restaurant-menu-grid"></div>
+    </section>
+    <section class="restaurant-not-found" id="restaurant-not-found" hidden>
+      <h2>We couldn't find that restaurant.</h2>
+      <a class="checkout-button" href="index.html#restaurants">Back to restaurants <span>→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer page-width">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">f</span> FOODZY<span class="brand-period">.</span></a>
+    <p>Good food. Good mood. Good neighbors.</p><span class="footer-currency">Made with love in Andhra Pradesh <span>♥</span></span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
